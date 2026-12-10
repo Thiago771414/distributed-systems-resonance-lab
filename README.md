@@ -2,27 +2,6 @@
 
 Laboratório educacional independente de Thiago Reis Lima. Complementa o [ATLAS AI-103](https://thiago771414.github.io/ai103-architecture-visualization/) e conecta engenharia eletromecânica ferroviária, confiabilidade de sistemas distribuídos e segurança de agentes.
 
-## Executar e publicar
-
-Abra `index.html` no navegador ou execute `python -m http.server 8000` na raiz e acesse `http://localhost:8000`. Não há dependências, build, backend, credenciais ou chamadas pagas. Todos os cálculos ocorrem localmente no navegador. Links de referências são externos.
-
-Sugestão de repositório: `distributed-systems-resonance-lab`.
-
-1. Crie um repositório vazio no GitHub.
-2. Extraia o ZIP e envie **os arquivos da raiz** (incluindo `.nojekyll` e `assets/`).
-3. Em Settings → Pages, escolha Deploy from a branch → main → /(root) → Save.
-
-```powershell
-git init
-git add .
-git commit -m "feat: introduce systems resonance and agent safety lab"
-git branch -M main
-git remote add origin https://github.com/Thiago771414/distributed-systems-resonance-lab.git
-git push -u origin main
-```
-
-O endereço acima é sugerido, não um repositório criado ou publicado. Se usar outro nome, altere o remote.
-
 ## Bancadas
 
 - A: oscilador harmônico forçado de um grau de liberdade, resposta estacionária normalizada M = 1/sqrt((1-r²)²+(2ζr)²). Sem dados de um motor real; não é procedimento de manutenção.
