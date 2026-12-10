@@ -10,9 +10,3 @@ Laboratório educacional independente de Thiago Reis Lima. Complementa o [ATLAS 
 - D: cinco perguntas de diagnóstico com laudo e explicações.
 
 A coordenação emergente não é sinônimo de ressonância física, clock skew, intenção, consciência ou ataque. O caso MiniShop demonstrou uma rejeição indevida de sessão, não exploração por IA. O episódio Hugging Face é uma referência independente, sem evidência de mecanismo temporal comum. Ver `EVIDENCE.md` e referências na página.
-
-## Testes
-
-`node --test tests/model.test.cjs` testa a lógica pura com Node.js 18+ (sem pacotes externos).
-
-O projeto não modifica o MiniShop, ATLAS, Docker ou WSL, e não inclui logs brutos, segredos ou dados privados do ambiente. Não é produto oficial da Microsoft, Docker ou OpenAI.
