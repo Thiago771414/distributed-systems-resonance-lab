@@ -1,0 +1,12 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {amplification,clock,workload}=require('../assets/model.js');
+test('resonance at r=1 matches formula',()=>assert.equal(amplification(1,.08),6.25));
+test('damping reduces resonant gain',()=>assert.ok(amplification(1,.45)<amplification(1,.08)));
+test('reported differential is recreated with synthetic inputs',()=>assert.deepEqual(clock(500,1725),{wall:-1225,monotonic:500,unhealthy:true,status:'reject',future:1225}));
+test('normal clock passes temporal condition',()=>assert.equal(clock(500,0).status,'pass'));
+test('equality is accepted by strict temporal predicate',()=>assert.equal(clock(500,500).status,'pass'));
+test('health gate pauses even when temporal predicate passes after rollback',()=>assert.equal(clock(500,10,'gate').status,'pause'));
+test('gate does not pause healthy clock',()=>assert.equal(clock(500,0,'gate').status,'pass'));
+test('bounded model caps active queue and accounts for deferred work',()=>{for(const r of workload({bounded:true,agents:12,capacity:2})){assert.ok(r.pending<=4);assert.equal(r.raw,r.admitted+r.deferred);assert.equal(r.admitted,r.done+r.pending)}});
+test('both strategies conserve work across all cycles',()=>{for(const bounded of [false,true]){const rows=workload({agents:6,capacity:4,bounded});assert.equal(72,rows.reduce((n,r)=>n+r.done,0)+rows.at(-1).pending+rows.at(-1).held)}});
+test('no overload if healthy capacity meets new demand',()=>assert.ok(workload({agents:4,capacity:4,disturbance:false}).every(r=>r.pending===0)));
+test('temporary outage generates backlog; unbounded strategy has more active backlog',()=>{const a=workload(),b=workload({bounded:true});assert.equal(a[2].done,0);assert.ok(a.at(-1).pending>b.at(-1).pending);assert.equal(a.length,12)});
